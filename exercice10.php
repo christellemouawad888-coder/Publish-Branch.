@@ -5,18 +5,20 @@
     <title>Exercice 10</title>
 </head>
 <body>
-    <form method="POST">
-        <input type="text" name="first_name">
-        <input type="text" name="last_name">
+    <form action="" method="post">
+        <p>
+            <label for="first_name">Prénom</label>
+            <input type="text" name="first_name" id="first_name">
+        </p>
+        <p>
+            <label for="last_name">Nom</label>
+            <input type="text" name="last_name" id="last_name">
+        </p>
         <input type="submit" value="Envoyer">
     </form>
-    <?php
-    if (isset($_POST["first_name"], $_POST["last_name"])) {
-        $first_name = $_POST["first_name"];
-        $last_name = $_POST["last_name"];
 
-        echo "Bonjour ".htmlspecialchars($first_name)." ".htmlspecialchars($last_name);
-    }
-    ?>
+    <?php if (isset($_POST["first_name"], $_POST["last_name"])): ?>
+        <p>Bonjour <?php echo htmlspecialchars($_POST["first_name"]); ?> <?php echo htmlspecialchars($_POST["last_name"]); ?></p>
+    <?php endif; ?>
 </body>
 </html>
